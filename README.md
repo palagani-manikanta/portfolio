@@ -20,6 +20,25 @@ The goal is to present my work professionally and build an online presence for i
 - Vanilla JavaScript (canvas rendering, IntersectionObserver, GitHub API fetches)
 - Google Fonts (Archivo, Instrument Sans, JetBrains Mono)
 
+## 💻 Run Locally
+
+No build step. Clone the repo and open `index.html` in a browser, or serve it:
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000
+```
+
+## ✅ Checks
+
+A GitHub Actions workflow (`.github/workflows/html-check.yml`) runs [html-validate](https://html-validate.org/) on `index.html` for every push and pull request. Run it locally with:
+
+```bash
+npx html-validate@8 index.html
+```
+
+Rules are set in `.htmlvalidate.json`. Three style-only rules (doctype case, inline styles, `<input/>` syntax) are turned off.
+
 ## 🌍 Live Demo
 
 https://palagani-manikanta.github.io/portfolio/
