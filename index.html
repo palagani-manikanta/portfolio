@@ -999,6 +999,13 @@
         for (var i = 0; i < sections.length; i++) {
           if (sections[i] && sections[i].getBoundingClientRect().top <= window.innerHeight * 0.36) activeIdx = i;
         }
+        // At the bottom of the page the last section may be too short to reach the
+        // 36% line on tall screens, so mark the last linked section as active there.
+        if (docH > 0 && y >= docH - 2) {
+          for (var k = sections.length - 1; k >= 0; k--) {
+            if (sections[k]) { activeIdx = k; break; }
+          }
+        }
         navLinks.forEach(function (a, i) {
           if (i === activeIdx) a.classList.add("active"); else a.classList.remove("active");
         });
