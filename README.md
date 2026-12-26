@@ -39,6 +39,11 @@ npx html-validate@8 index.html
 
 Rules are set in `.htmlvalidate.json`. Three style-only rules (doctype case, inline styles, `<input/>` syntax) are turned off.
 
+Two browser checks live in `tests/` (they need `npm install --no-save playwright` and `npx playwright install chromium`):
+
+- `node tests/scrollspy-check.js`: the nav highlights Contact when scrolled to the bottom.
+- `node tests/churn-metric-check.js`: the churn recall on the project card and in the terminal `projects` command are the same number. That number should match the results table in the customer-churn-prediction README.
+
 ## 🌍 Live Demo
 
 https://palagani-manikanta.github.io/portfolio/
